@@ -180,9 +180,11 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
-
 # --- Project-specific ---
 # Local SQLite database (generated data, never committed)
 *.db
 *.sqlite
 *.sqlite3
+
+# macOS Finder metadata
+.DS_Store

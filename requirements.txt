@@ -1,0 +1,15 @@
+# Scraping
+requests>=2.31
+beautifulsoup4>=4.12
+
+# Data processing & storage
+pandas>=2.2
+SQLAlchemy>=2.0
+PyYAML>=6.0
+
+# Dashboard
+streamlit>=1.35
+plotly>=5.20
+
+# Testing
+pytest>=8.0

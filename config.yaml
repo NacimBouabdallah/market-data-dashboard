@@ -1,0 +1,53 @@
+# Configuration for the market data scraper and dashboard.
+# Edit the asset list to track different instruments; no code change needed.
+
+# Symbols use the data source's format (Stooq):
+#   US stocks -> "<ticker>.us", indices -> "^<code>", crypto/FX -> "<pair>"
+assets:
+  - symbol: aapl.us
+    name: Apple Inc.
+    asset_class: stock
+    currency: USD
+  - symbol: msft.us
+    name: Microsoft Corp.
+    asset_class: stock
+    currency: USD
+  - symbol: nvda.us
+    name: NVIDIA Corp.
+    asset_class: stock
+    currency: USD
+  - symbol: ^spx
+    name: S&P 500
+    asset_class: index
+    currency: USD
+  - symbol: ^ndq
+    name: Nasdaq Composite
+    asset_class: index
+    currency: USD
+  - symbol: btcusd
+    name: Bitcoin / US Dollar
+    asset_class: crypto
+    currency: USD
+  - symbol: ethusd
+    name: Ethereum / US Dollar
+    asset_class: crypto
+    currency: USD
+  - symbol: eurusd
+    name: Euro / US Dollar
+    asset_class: fx
+    currency: USD
+
+scraper:
+  base_url: https://stooq.com
+  user_agent: "market-data-dashboard/0.1 (student portfolio project; +https://github.com/NacimBouabdallah/market-data-dashboard)"
+  timeout_seconds: 10
+  max_retries: 3
+  delay_between_requests_seconds: 2  # polite rate limit between assets
+
+database:
+  # SQLite file in the project root. To switch to PostgreSQL, change only this line, e.g.
+  # url: postgresql+psycopg://user:password@localhost:5432/market
+  url: sqlite:///market_data.db
+
+backfill:
+  days: 365
