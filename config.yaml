@@ -1,48 +1,55 @@
-# Configuration for the market data scraper and dashboard.
+# Configuration for the market data pipeline and dashboard.
 # Edit the asset list to track different instruments; no code change needed.
 
-# Symbols use the data source's format (Stooq):
-#   US stocks -> "<ticker>.us", indices -> "^<code>", crypto/FX -> "<pair>"
+# Symbols use Twelve Data's format: stocks/ETFs -> "AAPL", crypto/FX -> "BTC/USD".
+# Indices are tracked through ETFs that replicate them (raw index feeds are paid data).
 assets:
-  - symbol: aapl.us
+  - symbol: AAPL
     name: Apple Inc.
     asset_class: stock
     currency: USD
-  - symbol: msft.us
+  - symbol: MSFT
     name: Microsoft Corp.
     asset_class: stock
     currency: USD
-  - symbol: nvda.us
+  - symbol: NVDA
     name: NVIDIA Corp.
     asset_class: stock
     currency: USD
-  - symbol: ^spx
-    name: S&P 500
-    asset_class: index
+  - symbol: SPY
+    name: SPDR S&P 500 ETF (S&P 500 proxy)
+    asset_class: etf
     currency: USD
-  - symbol: ^ndq
-    name: Nasdaq Composite
-    asset_class: index
+  - symbol: QQQ
+    name: Invesco QQQ Trust (Nasdaq-100 proxy)
+    asset_class: etf
     currency: USD
-  - symbol: btcusd
+  - symbol: BTC/USD
     name: Bitcoin / US Dollar
     asset_class: crypto
     currency: USD
-  - symbol: ethusd
+  - symbol: ETH/USD
     name: Ethereum / US Dollar
     asset_class: crypto
     currency: USD
-  - symbol: eurusd
+  - symbol: EUR/USD
     name: Euro / US Dollar
     asset_class: fx
     currency: USD
 
-scraper:
-  base_url: https://stooq.com
+http:
   user_agent: "market-data-dashboard/0.1 (student portfolio project; +https://github.com/NacimBouabdallah/market-data-dashboard)"
   timeout_seconds: 10
   max_retries: 3
-  delay_between_requests_seconds: 2  # polite rate limit between assets
+  backoff_seconds: 2  # wait 2s, then 4s, between retries
+
+prices_api:
+  base_url: https://api.twelvedata.com
+  delay_between_requests_seconds: 8  # free plan allows 8 requests per minute
+  daily_outputsize: 5  # last 5 bars per daily run; upserts make the overlap harmless
+
+metadata_page:
+  url: https://en.wikipedia.org/wiki/List_of_S%26P_500_companies
 
 database:
   # SQLite file in the project root. To switch to PostgreSQL, change only this line, e.g.

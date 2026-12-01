@@ -187,4 +187,4 @@ cython_debug/
 *.sqlite3
 
 # macOS Finder metadata
-.DS_Store
+.DS_Store   
