@@ -1,0 +1,64 @@
+name: Daily market data update
+
+on:
+  schedule:
+    - cron: "30 22 * * *"  # every day at 22:30 UTC, after the US market close
+  workflow_dispatch:        # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read  # this workflow only needs to read the code
+
+concurrency:
+  group: daily-update  # never run two updates at the same time
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore the database from the previous run
+        uses: actions/cache/restore@v4
+        with:
+          path: market_data.db
+          key: market-db-${{ github.run_id }}
+          restore-keys: market-db-
+
+      - name: Run the pipeline
+        env:
+          TWELVE_DATA_API_KEY: ${{ secrets.TWELVE_DATA_API_KEY }}
+        run: |
+          if [ -f market_data.db ]; then
+            python -m scraper.run
+          else
+            echo "No previous database found: running a one-year backfill"
+            python -m scraper.run --backfill
+          fi
+
+      - name: Save the database for the next run
+        if: always() && hashFiles('market_data.db') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: market_data.db
+          key: market-db-${{ github.run_id }}
+
+      - name: Upload the database as a downloadable artifact
+        if: always() && hashFiles('market_data.db') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-data-db
+          path: market_data.db
+          retention-days: 7

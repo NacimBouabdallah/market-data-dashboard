@@ -188,3 +188,7 @@ cython_debug/
 
 # macOS Finder metadata
 .DS_Store   
+
+# Pipeline logs and SQLite temporary files
+logs/
+*.db-journal
