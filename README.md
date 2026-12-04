@@ -22,14 +22,14 @@ and is covered by an offline pytest suite.
 
 ```mermaid
 flowchart LR
-    API["Twelve Data API<br/>daily OHLCV"] -->|requests + retries| SRC["scraper/sources.py"]
-    WIKI["Wikipedia: S#amp;P 500 list<br/>company metadata"] -->|robots.txt check| PARSE["scraper/parsers.py<br/>Beautiful Soup"]
+    API["Twelve Data API - daily prices"] -->|"requests with retries"| SRC["scraper - sources.py"]
+    WIKI["Wikipedia - S and P 500 list"] -->|"robots.txt checked"| PARSE["Beautiful Soup - parsers.py"]
     PARSE --> SRC
-    SRC --> CLEAN["scraper/cleaning.py<br/>pandas validation"]
-    CLEAN -->|upsert| DB[("SQL database<br/>assets + daily_prices")]
-    DB --> DASH["dashboard/<br/>Streamlit + Plotly"]
-    DB --> SQL["queries/*.sql<br/>analytical queries"]
-    GHA["GitHub Actions<br/>daily, 22:30 UTC"] -.->|python -m scraper.run| SRC
+    SRC --> CLEAN["pandas cleaning - cleaning.py"]
+    CLEAN -->|"upsert"| DB[("SQL database - assets and daily_prices")]
+    DB --> DASH["Streamlit dashboard"]
+    DB --> QUERIES["SQL queries folder"]
+    GHA["GitHub Actions - daily run"] -.->|"python -m scraper.run"| SRC
 ```
 
 ## Features
