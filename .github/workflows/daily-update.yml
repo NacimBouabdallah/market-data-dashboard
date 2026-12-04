@@ -31,7 +31,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Restore the database from the previous run
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: market_data.db
           key: market-db-${{ github.run_id }}
@@ -50,14 +50,14 @@ jobs:
 
       - name: Save the database for the next run
         if: always() && hashFiles('market_data.db') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: market_data.db
           key: market-db-${{ github.run_id }}
 
       - name: Upload the database as a downloadable artifact
         if: always() && hashFiles('market_data.db') != ''
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: market-data-db
           path: market_data.db
