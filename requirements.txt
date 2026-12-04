@@ -9,7 +9,7 @@ SQLAlchemy>=2.0
 PyYAML>=6.0
 
 # Dashboard
-streamlit>=1.35
+streamlit>=1.50
 plotly>=5.20
 
 # Testing
